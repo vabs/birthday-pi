@@ -1,77 +1,250 @@
-# Design System Specification: The Precision Lab
-
-## 1. Overview & Creative North Star
-**Creative North Star: "The Architectural Equation"**
-
-This design system rejects the cluttered, "dashboard-heavy" tropes of traditional data tools. Instead, it adopts the persona of a premium laboratory—an environment where high-stakes mathematics meets editorial elegance. We move beyond standard UI by treating the interface as a physical workspace of stacked fine paper and etched glass. 
-
-To break the "template" look, we utilize **intentional asymmetry**. Align primary data visualizations to a rigorous grid, but allow secondary insights and labels to breathe in wider, off-center margins. The goal is a high-contrast, "quiet" luxury that signals authority and absolute precision.
-
+---
+name: Birthday-Pi
+description: Find your birthday baked into the first 100,000 digits of pi, served as a pie in a pink bakery box.
+colors:
+  box-floor: "#f49ac1"
+  box-lid: "#f7aacb"
+  box-ink: "#6b0d3c"
+  ganache: "#3a1a14"
+  buttercream: "#fff1e0"
+  flame: "#ffb21e"
+  flame-deep: "#f09a00"
+  slip: "#ffef94"
+  slip-print: "#c8102e"
+  carbon: "#1f3fb4"
+  wax-teal: "#19b5a5"
+  wax-cobalt: "#2e5bff"
+  wax-red: "#e8322f"
+  wax-violet: "#7b3fe4"
+typography:
+  display:
+    fontFamily: "Leckerli One, Brush Script MT, cursive"
+    fontSize: "clamp(2.6rem, 9.5vw, 4.6rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.01em"
+  headline:
+    fontFamily: "Leckerli One, Brush Script MT, cursive"
+    fontSize: "clamp(2.5rem, 10vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1.05
+  title:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    letterSpacing: "0.12em"
+  body:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  label:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 700
+    letterSpacing: "0.1em"
+  handwriting:
+    fontFamily: "Patrick Hand, Segoe Print, Bradley Hand, cursive"
+    fontSize: "clamp(1.6rem, 5.4vw, 2.1rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+  piped:
+    fontFamily: "Baloo 2, ui-rounded, Arial Rounded MT Bold, sans-serif"
+    fontSize: "22px"
+    fontWeight: 800
+    fontFeature: "tnum"
+rounded:
+  none: "0px"
+  stamp: "6px"
+  patch: "10px"
+  button: "14px"
+spacing:
+  xs: "8px"
+  sm: "14px"
+  md: "18px"
+  lg: "22px"
+components:
+  button-flame:
+    backgroundColor: "{colors.flame}"
+    textColor: "{colors.ganache}"
+    typography: "{typography.piped}"
+    rounded: "{rounded.button}"
+    padding: "10px 22px"
+    height: "54px"
+  button-flame-hover:
+    backgroundColor: "{colors.flame-deep}"
+    textColor: "{colors.ganache}"
+  button-choc:
+    backgroundColor: "{colors.ganache}"
+    textColor: "{colors.buttercream}"
+    rounded: "{rounded.button}"
+    padding: "10px 22px"
+    height: "54px"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.carbon}"
+    rounded: "{rounded.button}"
+    padding: "10px 22px"
+    height: "54px"
+  select-fill-in:
+    backgroundColor: "transparent"
+    textColor: "{colors.carbon}"
+    typography: "{typography.handwriting}"
+    rounded: "{rounded.none}"
+    padding: "4px 30px 2px 2px"
+    height: "48px"
+  order-slip:
+    backgroundColor: "{colors.slip}"
+    textColor: "{colors.carbon}"
+    rounded: "{rounded.none}"
+    padding: "22px 30px 18px"
+  form-grid-cell:
+    textColor: "{colors.carbon}"
+    typography: "{typography.handwriting}"
+    rounded: "{rounded.none}"
+    padding: "8px 10px 6px"
+  stamp:
+    textColor: "{colors.box-ink}"
+    rounded: "{rounded.stamp}"
+    padding: "6px 16px 8px"
 ---
 
-## 2. Colors & Surface Philosophy
-The palette is rooted in the absence of traditional "tech blues." We use a sophisticated Deep Slate (`primary: #002d1f`) and Emerald (`inverse_primary: #8bd6b6`) to ground the experience, while Amber (`on_tertiary_container: #f48c24`) serves as a high-visibility surgical tool for critical alerts.
+# Design System: Birthday-Pi
 
-### The "No-Line" Rule
-Sectioning must never be achieved through 1px solid black or grey borders. Use background color shifts to define zones. For instance, a sidebar using `surface_container_low` should sit flush against a `surface` main stage. The boundary is perceived by the eye through tonal contrast, not a structural line.
+## Overview
 
-### Surface Hierarchy & Nesting
-Treat the UI as a series of physical layers. Use the `surface_container` tiers to create a "nested" depth:
-- **Base Layer:** `surface` (#f7f9fb) for the main application background.
-- **Mid Layer:** `surface_container` (#eceef0) for primary content areas.
-- **Top Layer:** `surface_container_highest` (#e0e3e5) for focused utility panels or active states.
+**Creative North Star: "The Birthday Pie"**
 
-### The "Glass & Gradient" Rule
-Floating elements (modals, popovers) must utilize **Glassmorphism**. Apply `surface_container_lowest` at 80% opacity with a `backdrop-blur` of 12px. This ensures the mathematical data "underneath" remains visible but diffused, maintaining the lab-like transparency.
+Pi is a pie. The whole page is one open pink bakery box seen from above: a box lid printed in a single magenta ink, a chocolate pie with pi's digits piped in buttercream in a spiral from the centre 3, four striped wax number candles standing on the digits where the birthday lands, and a canary carbon-copy order slip tucked underneath where the result is written in by hand. Every surface is a physical thing from a bakery counter, and every colour belongs to one of those things.
 
----
+The page runs on one centred axis. The box print is flat and one-colour, and it never runs behind text; the pie is the only fully modelled, shaded object; the slip is paper, printed in red and filled in with blue pen. Density stays low on the box and rises on the slip, where the facts live in ruled form cells.
 
-## 3. Typography
-The system employs a dual-font strategy to separate navigational intent from raw data.
+Motion is one orchestrated sequence with an exponential ease-out: digits pipe in, the match locks, candles drop and light, sprinkles land on the crust ruler, the flames are blown out in smoke, the ticket tears off the pad and the oracle is written on. Reduced motion jumps straight to the locked state.
 
-*   **Display & Headlines (Space Grotesk):** A geometric sans-serif that feels engineered. Use `display-lg` (3.5rem) for high-impact hero numbers and `headline-sm` (1.5rem) for section titles. The wide apertures of Space Grotesk mirror the "openness" of the layout.
-*   **Body & UI (Inter):** The workhorse. Use `body-md` (0.875rem) for all instructional text. It provides a neutral, high-legibility counterpoint to the more expressive display face.
-*   **Numerical Data (Monospace - System Fallback):** All mathematical outputs must use a refined mono-spaced font. This ensures that decimal points align vertically in tables, maintaining the "High-End Data Tool" aesthetic.
+**Key Characteristics:**
+- Three materials, three palettes: box (pink and magenta ink), pie (ganache, buttercream, gold crust, wax), slip (canary, red print, blue carbon).
+- Four faces with fixed jobs: lettered script, piped rounded numerals, condensed printed form type, baker's handwriting.
+- Flame orange is rationed to the found digits, the candle flames and the one button that lights them.
+- Edges are die-cut, perforated or ruled, never generically rounded cards.
 
----
+## Colors
 
-## 4. Elevation & Depth
-We eschew traditional material shadows in favor of **Tonal Layering**.
+A sweet-shop palette held together by material: every colour is something you could find in the box.
 
-*   **The Layering Principle:** To lift a card, do not add a shadow. Instead, change the token from `surface_container_low` to `surface_container_lowest`. The "glow" of the brighter white creates a natural lift.
-*   **Ambient Shadows:** If a floating element (like a context menu) requires a shadow, it must be an "Ambient Shadow": `0px 20px 40px rgba(25, 28, 30, 0.06)`. The tint is derived from `on_surface` to mimic natural light refraction.
-*   **The "Ghost Border":** For high-density data tables where separation is critical, use a "Ghost Border": `outline_variant` (#c3c7ca) at **15% opacity**. This is the only acceptable use of a structural line.
+### Primary
+- **Candle Flame** (`flame`): the one action colour. The "Light the candles" button, the candle flames, and the piped digits that match the birthday. Nothing else on the page is orange.
+- **Deep Flame** (`flame-deep`): hover state of the flame button only.
 
----
+### Secondary
+- **Ganache** (`ganache`): the pie surface, the secondary "Bake another" button, the circled birthday digits, the Pi Sign name, focus outlines and text selection.
+- **Buttercream** (`buttercream`): piped digits, piped shells, ruler ticks and the rosette on the pie; text on ganache.
 
-## 5. Components
+### Tertiary
+- **Wax Teal / Cobalt / Red / Violet** (`wax-teal`, `wax-cobalt`, `wax-red`, `wax-violet`): the four striped number candles, in that order, striped with off-white. The same four plus buttercream colour the sprinkles. They live on the pie only.
+
+### Neutral
+- **Box Floor Pink** (`box-floor`): the page background, carrying a faint repeating box print (a π mark and three sprinkle dashes on a 112px tile) in box ink at 10% opacity. The pie caption sits on a patch of plain box floor so the print never shows through type.
+- **Box Lid Pink** (`box-lid`): the die-cut lid flap behind the wordmark and hook; also the page overscroll colour and the `theme-color`.
+- **Box Ink Magenta** (`box-ink`): all type and line work printed on the box (wordmark, hook, caption, crust ruler labels, dashed lid rule) and the rubber stamp.
+- **Canary Slip** (`slip`): the order slip paper.
+- **Slip Print Red** (`slip-print`): pre-printed form type, form rules, cell borders, the pen loop, error and fine print.
+- **Carbon Blue** (`carbon`): everything filled in by hand on the slip, select chevrons, the outline button.
+
+### Named Rules
+**The Rationed Flame Rule.** Flame orange appears only on the four matched digits, the candle flames and the button that lights them. If it shows up anywhere else, it stops meaning "found". The flame is also rationed in time: once the candles are blown out, the lighting button stays hidden until the date changes or "Bake another" is pressed.
+
+**The Material Ink Rule.** Ink colour follows the surface it is printed on: magenta on the box, red print and blue handwriting on the slip, buttercream on the pie. Do not carry an ink across surfaces.
+
+## Typography
+
+**Display Font:** Leckerli One (with Brush Script MT, cursive)
+**Piped Font:** Baloo 2 (with ui-rounded, Arial Rounded MT Bold)
+**Print/Body Font:** Barlow Condensed 500/700 (with Arial Narrow)
+**Handwriting Font:** Patrick Hand (with Segoe Print, Bradley Hand)
+
+**Character:** A lettered bakery script for names, fat rounded numerals that read as piped icing and wax, a condensed printed form face, and a baker's ballpoint hand. Each face is tied to a material, and the pairing reads as a real order pad on a real box.
+
+### Hierarchy
+- **Display** (Leckerli One 400, clamp(2.6rem, 9.5vw, 4.6rem), 1): the "Birthday-Pi" wordmark printed on the lid.
+- **Headline** (Leckerli One 400, clamp(2.5rem, 10vw, 3.5rem), 1.05): the Pi Sign name, in ganache, signed on the slip on one baseline-aligned line between the printed "Pi Sign" label and the handwritten "no. N" (Patrick Hand 1.6rem). Leckerli also sets the stamp name at 1.6rem.
+- **Title** (Barlow Condensed 700, 1.125rem, 0.12em, uppercase): the printed slip heading ("Birthday order").
+- **Body** (Barlow Condensed 500, 1.0625rem, 1.4): hook, pie caption (34 to 60ch), notes and fine print.
+- **Label** (Barlow Condensed 700, 0.8125rem, 0.1em, uppercase, slip red): printed field and cell labels on the slip; form-cell labels are 0.8125rem (13px) on phones and 0.875rem (14px) from 720px, at 0.08em tracking. The stamp's host line uses the same face in box ink.
+- **Ruler label** (Barlow Condensed 700, 26 SVG units on phones, 19 from 720px, 0.04em, box ink): the upright 0 / 25K / 50K / 75K marks printed beside the crust ruler, outside the pie: 0 above the back rim (y 62), 50K below the front rim (y 452), 25K and 75K at y 150 above the 3 and 9 o'clock ticks (x 598 end-anchored, x 2 start-anchored), clear of the cake board and crust. The pie viewBox is cropped to 0 44 600 418 around them.
+- **Handwriting** (Patrick Hand 400, 1.3rem to 2.25rem): every filled-in value on the slip: selects (1.625rem), cell values, key, traits, oracle (1.3 to 1.5rem, 1.35, max 46ch).
+- **Piped** (Baloo 2 800, 22px in the SVG): spiral digits; 78px for candle numerals; Baloo 2 600 with 0.14em tracking for the digit neighbourhood line; 800 for buttons.
+
+### Named Rules
+**The Who-Wrote-It Rule.** Choose the face by who put the text there: the box printer (Barlow on the box, Leckerli for the wordmark), the form printer (Barlow uppercase in red), the baker's pen (Patrick Hand in blue), the piping bag (Baloo 2).
+
+**The Tabular Digits Rule.** Every digit that is a count, position or key uses tabular numerals so values line up and do not jitter while the search streams.
+
+## Layout
+
+One centred column. The lid header spans the width; below it the box (flex: 1) stacks the pie stage and the order slip on the same axis. The pie width is `min(100%, 740px, max(300px, (100svh - 440px) * 1.435))` so the pie, the caption and the top of the slip (Month, Day and the flame button) fit in one phone screen. The slip is capped at 620px.
+
+Spacing is small and slip-like: 8px, 14px, 18px and 22px carry almost every gap inside the slip; outer padding is fluid with clamp() on vh/vw. The order row is a 1.5fr / 1fr grid with the button on its own full-width row below 720px, and a three-column row (1.4fr 0.8fr auto, bottom-aligned) from 720px. Ticket actions are a two-column grid on phones and sit left-aligned at auto width on wider screens. The pie caption is fixed at its measure, min(100%, 38ch) on phones and min(100%, 60ch) from 720px. Below 380px the three-cell facts grid becomes 2 + 1 and the sign pair stacks.
+
+## Elevation & Depth
+
+Depth is physical and sparing. The box is flat print. The lid flap casts a short soft drop shadow onto the box floor. The slip lifts off the box with a two-layer magenta-tinted shadow. The pie is the only modelled object: SVG gradients for the foil board, the fluted wall and the crust, a blurred contact shadow, and a tight dark drop shadow under every piped element so icing sits proud of the ganache. Buttons carry a soft downward shadow tinted to their surface that deepens on hover.
+
+### Shadow Vocabulary
+- **Lid flap** (`drop-shadow(0 3px 3px rgba(107, 13, 60, 0.3))`): the scalloped lid edge over the box.
+- **Slip lift** (`0 2px 3px rgba(107, 13, 60, 0.18), 0 18px 30px -16px rgba(107, 13, 60, 0.55)`): the order slip resting on the box.
+- **Flame button** (`0 8px 16px -8px rgba(107, 13, 60, 0.7)`, hover `0 12px 20px -10px rgba(107, 13, 60, 0.75)`).
+- **Chocolate button** (`0 8px 16px -8px rgba(58, 26, 20, 0.8)`).
+- **Piped icing** (SVG `feDropShadow dx 0 dy 1.8 stdDeviation 0.9 #140603 at 0.8`): digits, shells, ruler ticks, rosette.
+
+### Named Rules
+**The Tinted Shadow Rule.** Shadows are tinted with the ink of the surface they fall on (box magenta, ganache brown), never neutral grey or black, and always soft and offset downward.
+
+## Shapes
+
+Edges come from paper and pastry, not from a radius scale. The lid flap has a die-cut scalloped bottom edge (12px circles every 24px, cut with a mask) with a 1.5px dashed box-ink rule at 45% printed along it, 20px above the edge. The slip has a perforated top edge (4.5px holes every 18px) as if torn off a pad, and square corners. Form cells are square with 2px red rules; the ticket is separated by a 2px dashed red tear line and sections by 2px solid red rules. Selects are square with a 2px dotted red underline that goes solid on hover and focus. The only rounded things are the buttons (14px), the rubber stamp (6px, double-ruled, rotated -3deg), the plain-floor patch under the pie caption (10px) and the pie itself.
+
+## Components
 
 ### Buttons
-*   **Primary:** `primary` background with `on_primary` text. Use `radius-sm` (0.125rem) for a sharp, architectural feel. 
-*   **Secondary:** `outline` border (Ghost Border style) with `primary` text. No fill.
-*   **State:** On hover, primary buttons should transition to `primary_container`.
+Fat, piped and pressable.
+- **Shape:** gently rounded (14px), 54px minimum height, Baloo 2 800 at 1.1875rem (1.0625rem in the ticket actions), optional 20px inline SVG icon at a 10px gap.
+- **Order flow:** the slip's order row shows one action at a time: "Light the candles", then "Make a wish, blow them out". After blow-out both hide; the ticket's "Bake another" or a new date brings the lighting button back.
+- **Flame (primary):** flame fill with ganache text; the single "Light the candles" action. Hover deepens to deep flame and lifts the shadow. Disabled is a pale gold (#f3c873) with ganache text at 75% and no shadow, while the digits load.
+- **Chocolate (secondary):** ganache fill with buttercream text; "Blow them out" and "Bake another". Hover warms to #522519.
+- **Line (tertiary):** transparent with a 2px inset carbon outline and carbon text; "Share my sign". Hover adds a 8% carbon wash.
+- **Press:** all variants nudge down 1px and scale to 0.99 on active.
 
-### Input Fields
-*   Avoid boxes. Use a bottom-border only (`outline_variant`) that animates to 2px `surface_tint` (#1b6b51) on focus.
-*   Numerical inputs should always use the `label-md` typography to maintain the mathematical precision.
+### Inputs / Fields
+- **Style:** the Month and Day selects are handwritten fill-ins on the slip: transparent, square, Patrick Hand 1.625rem in carbon, 2px dotted slip-red underline, a carbon SVG chevron at right; red uppercase printed label above.
+- **Focus:** 2px carbon outline at 2px offset, solid underline and a faint carbon wash.
+- **Disabled:** 55% opacity with a progress cursor while data loads.
+- **Error:** bold slip-red text under the row, announced as an alert.
 
-### Cards & Lists
-*   **Forbid Dividers:** Do not use horizontal lines to separate list items. Use `spacing-4` (1.4rem) of vertical whitespace. If the list is dense, use alternating backgrounds between `surface` and `surface_container_low`.
+### Cards / Containers
+- **Order slip:** canary paper, perforated top, square corners, slip-lift shadow, padding 22px clamp(16px, 4vw, 30px) 18px. It is the only container on the page.
+- **Form grid:** ruled cells with 2px red borders and dividers; red uppercase label over a blue handwritten value. Labels may wrap to different heights; the handwritten values in a row share one bottom baseline.
+- **Caption patch:** the pie caption sits on plain box floor (2px 8px padding, 10px corners) so the repeating box print never runs behind it. The patch has a fixed width equal to its measure, `min(100%, 38ch)` on phones and `min(100%, 60ch)` from 720px, so a short caption (the search counter) clears the same plain patch as the result caption. Box-ink body text, never a card. "digit N" is held together with a non-breaking space so the position never wraps away from its word.
 
-### Data Visualization (Signature Component)
-*   **The "Emerald Pulse":** Use `inverse_primary` for active data lines. 
-*   **The "Amber Alert":** Use `tertiary_fixed_dim` for outliers or mathematical errors. These accents should be thin (1.5px to 2px) to maintain the "fine-tip pen" laboratory aesthetic.
+### Signature Components
+- **The Pie:** an SVG pie in perspective (y scaled 0.58): foil cake board, fluted wall, golden crust that doubles as a 0 to 100,000 ruler (piped buttercream ticks every 5,000 digits, longer and heavier at the quarters, with upright box-ink labels 0 / 25K / 50K / 75K outside the pie, the side pair raised above the 3 and 9 o'clock ticks so they clear the board and crust), ganache top with buttercream digits piped in a spiral from the centre 3, a piped buttercream rosette (17-unit radius, caramel swirl) that travels the ruler during the search, sprinkles marking every echo.
+- **Number candles:** four Baloo 2 800 numerals in striped wax (teal, cobalt, red, violet with darker edges), dropping in, lighting with a flickering flame and snuffing out in smoke.
+- **The ticket:** tears off the pad (clip-path reveal), headed by a rotated box-ink rubber stamp (Leckerli name over the printed host) so a screenshot carries its source; a printed "Order for" label with the date written in by hand; the birthday digits in the neighbourhood line are circled by an authored SVG red pen loop (2.2px, round caps, non-scaling stroke) that overshoots its start like a real pen stroke; traits use red check boxes ticked in blue; the oracle is written on left to right.
 
----
-
-## 6. Do’s and Don'ts
+## Do's and Don'ts
 
 ### Do:
-*   **Do** use `spacing-16` (5.5rem) or `spacing-20` (7rem) for page margins. Luxury is defined by how much space you "waste."
-*   **Do** align all text to a baseline grid to ensure the precise feel of a technical manual.
-*   **Do** use `surface_bright` for interactive components that need to pop against a `surface_dim` background.
+- **Do** keep flame orange (#ffb21e) for the matched digits, the flames and the one lighting button.
+- **Do** set every filled-in value in Patrick Hand carbon blue and every printed label in Barlow Condensed uppercase slip red.
+- **Do** use Baloo 2 800 for anything that is piped icing, wax or a pressable button.
+- **Do** tint shadows with the surface ink (rgba(107, 13, 60, ...) on the box, rgba(58, 26, 20, ...) under chocolate).
+- **Do** draw edges from the material: scallops for the lid, perforations for the slip, 2px rules for form cells.
+- **Do** keep the pie, caption and the top of the order form inside one phone viewport.
+- **Do** keep the box print out from behind text: set copy on the box on a patch of plain box floor.
+- **Do** honour reduced motion by jumping to the locked, lit state.
 
-### Don’t:
-*   **Don't** use `radius-full` (pills) for anything other than status tags. It breaks the architectural rigidity of the system.
-*   **Don't** use pure black (#000000). Use `on_surface` (#191c1e) for all "black" text to keep the palette sophisticated and soft.
-*   **Don't** use standard "Success" green. Use the Emerald tokens provided (`primary_fixed_dim`) to stay within the signature color story.
+### Don't:
+- **Don't** use night-sky horoscope gradients, glowing glyph circles or a centred reading card; the reading is an order slip.
+- **Don't** introduce grey or black neutrals; text is box ink, ganache, slip red or carbon blue depending on surface.
+- **Don't** use printed red uppercase labels off the slip or as decorative kickers above headlines; they only label a form field or form section.
+- **Don't** put wax colours or sprinkles anywhere but on the pie.
+- **Don't** round the slip or its cells; the only radii are buttons (14px) and the stamp (6px).

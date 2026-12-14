@@ -6,13 +6,15 @@ Birthday-Pi is a static web app that finds where your birthday appears inside th
 
 ## Features
 
-- Month + day dropdown birthday input (converted internally to `MMDD`)
-- Finds first occurrence index of your birthday key in pi digits
-- Counts total non-overlapping occurrences in the first 100,000 digits
-- Shows the first-match position in pi digits
-- Generates a Pi Sign based on the anchor digit at first match
-- Includes 10 custom signs with distinct oracle readings
-- Handles no-match edge cases gracefully with deterministic fallback sign
+- Month + day dropdown birthday input (converted internally to `MMDD`, shown live as the order "key")
+- Pi is a pie: real pi digits are piped in a spiral across a chocolate pie, starting from the 3 in the middle
+- The search plays out on the pie: digits stream round the spiral while a rosette travels the crust, which doubles as a 0–100,000 ruler
+- Four striped number candles spelling your `MMDD` land on the exact digits where your birthday first appears, and light up
+- Sprinkles on the crust mark every non-overlapping occurrence in the first 100,000 digits
+- Blow out the candles to get your order slip: position, echo count, anchor digit, the surrounding digits, your Pi Sign, traits, compatibility, sacred number and oracle reading
+- "Share my sign" uses the Web Share API, with a copy-to-clipboard fallback
+- Handles no-match edge cases with a deterministic fallback sign
+- Respects `prefers-reduced-motion` (the search and candle sequence resolve instantly)
 
 ## Tech stack
 
@@ -36,9 +38,12 @@ Then open:
 
 ## Project structure
 
-- `index.html` – App layout and semantic structure
-- `styles.css` – Visual design, responsive layout, animations
-- `app.js` – Dropdown logic, pi searching, sign mapping, rendering
+- `index.html` – Page structure and the pie SVG scaffold
+- `styles.css` – Visual design (bakery box, order slip), responsive layout, motion
+- `app.js` – Dropdown logic, pie geometry, pi searching, candles, sign mapping, rendering
+- `assets/fonts/` – Self-hosted WOFF2 faces (Leckerli One, Baloo 2, Barlow Condensed, Patrick Hand)
+- `assets/favicon.svg` – Tab icon
+- `design/DESIGN.md` – Design system notes
 - `data/pi-100k.txt` – First 100,000 pi digits (digit-only)
 - `data/pi-signs.json` – Sign metadata and oracle readings
 - `assets/screenshot.png` – README preview image
