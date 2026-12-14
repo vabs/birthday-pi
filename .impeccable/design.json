@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T02:51:53.337666+00:00",
+  "generatedAt": "2026-12-14T00:00:00Z",
   "title": "Design System: Birthday-Pi",
   "extensions": {
     "colorMeta": {
@@ -126,47 +126,77 @@
       },
       "box-floor": {
         "role": "neutral",
-        "displayName": "Box Floor Pink",
-        "canonical": "#f49ac1",
+        "displayName": "Patisserie Teal",
+        "canonical": "#0e6b66",
         "tonalRamp": [
-          "#3d2630",
-          "#6e4557",
-          "#9f647d",
-          "#cf83a4",
-          "#f6a9ca",
-          "#f8c2da",
-          "#fbdce9",
-          "#fdf0f6"
+          "#0e2f2d",
+          "#165a57",
+          "#1a8983",
+          "#1bbbb3",
+          "#3cddd4",
+          "#85e0db",
+          "#c2ebe8",
+          "#edf8f7"
         ]
       },
       "box-lid": {
         "role": "neutral",
-        "displayName": "Box Lid Pink",
-        "canonical": "#f7aacb",
+        "displayName": "Box Lid Teal",
+        "canonical": "#127a74",
         "tonalRamp": [
-          "#3e2a33",
-          "#6f4c5b",
-          "#a16e84",
-          "#d290ad",
-          "#f8b7d3",
-          "#facce0",
-          "#fce1ed",
-          "#fef2f7"
+          "#0f2f2d",
+          "#175955",
+          "#1c8781",
+          "#1eb9b0",
+          "#3fdad1",
+          "#86dfd9",
+          "#c3eae8",
+          "#edf7f7"
         ]
       },
       "box-ink": {
         "role": "neutral",
-        "displayName": "Box Ink Magenta",
-        "canonical": "#6b0d3c",
+        "displayName": "Mint Box Print",
+        "canonical": "#e2faf3",
         "tonalRamp": [
-          "#1b030f",
-          "#30061b",
-          "#460827",
-          "#5b0b33",
-          "#813159",
-          "#a66e8a",
-          "#cbaabb",
-          "#e9dbe2"
+          "#0f2e25",
+          "#195845",
+          "#1f8467",
+          "#22b58a",
+          "#43d6ab",
+          "#89dcc4",
+          "#c4e9de",
+          "#edf7f4"
+        ]
+      },
+      "box-shade": {
+        "role": "neutral",
+        "displayName": "Box Shade",
+        "canonical": "rgb(2, 32, 30)",
+        "tonalRamp": [
+          "#0c322f",
+          "#115f5a",
+          "#129189",
+          "#0fc7bb",
+          "#30e8dc",
+          "#7ee7e0",
+          "#bfeeea",
+          "#ecf8f8"
+        ]
+      },
+      "stamp-ink": {
+        "role": "neutral",
+        "displayName": "Stamp Teal",
+        "canonical": "#0e6b66",
+        "tonalRamp": [
+          "#0e2f2d",
+          "#165a57",
+          "#1a8983",
+          "#1bbbb3",
+          "#3cddd4",
+          "#85e0db",
+          "#c2ebe8",
+          "#edf8f7"
         ]
       },
       "slip": {
@@ -248,22 +278,22 @@
     "shadows": [
       {
         "name": "lid-flap",
-        "value": "drop-shadow(0 3px 3px rgba(107, 13, 60, 0.3))",
+        "value": "drop-shadow(0 3px 4px rgba(var(--box-shade), 0.55))",
         "purpose": "Scalloped lid edge over the box floor (filter)."
       },
       {
         "name": "slip-lift",
-        "value": "0 2px 3px rgba(107, 13, 60, 0.18), 0 18px 30px -16px rgba(107, 13, 60, 0.55)",
+        "value": "0 2px 3px rgba(var(--box-shade), 0.3), 0 18px 30px -16px rgba(var(--box-shade), 0.75)",
         "purpose": "Order slip resting on the box."
       },
       {
         "name": "button-flame",
-        "value": "0 8px 16px -8px rgba(107, 13, 60, 0.7)",
+        "value": "0 8px 16px -8px rgba(58, 26, 20, 0.6)",
         "purpose": "Flame button at rest."
       },
       {
         "name": "button-flame-hover",
-        "value": "0 12px 20px -10px rgba(107, 13, 60, 0.75)",
+        "value": "0 12px 20px -10px rgba(58, 26, 20, 0.7)",
         "purpose": "Flame button hover."
       },
       {
@@ -328,7 +358,27 @@
       {
         "name": "md",
         "value": "720px",
-        "note": "min-width; three-column order row, auto-width actions"
+        "note": "min-width; form-cell labels 14px, ruler labels 19 units, caption and hook at 60ch"
+      },
+      {
+        "name": "slip-wide",
+        "value": "420px",
+        "note": "@container slip (min-width); three-column order row, stamp beside the title, ticket-head key hidden, pair items inline with ' · ', tighter ticket, sign name 2.6rem, fact values 1.8rem, oracle 1.3rem"
+      },
+      {
+        "name": "desktop",
+        "value": "960px",
+        "note": "min-width; two columns (pie left, slip right), body 100svh, no page scroll. --slip-w clamp(480px, 42vw, 600px), --lid-h 104px, --col-gap clamp(28px, 3vw, 56px), --box-pad clamp(20px, 3vw, 40px); pie min(100%, 760px, (100svh - lid - 150px) * 1.435); slip full-height over the lid flap (negative top margin, z-index 2), max-height 100svh - 24px, inner scroll as fallback; blank carbon form shown"
+      },
+      {
+        "name": "desktop-short",
+        "value": "860px",
+        "note": "min-width 960px and max-height; tighter slip padding, selects 42px / 1.45rem, buttons 46px, neighbourhood note hidden"
+      },
+      {
+        "name": "desktop-shorter",
+        "value": "740px",
+        "note": "min-width 960px and max-height; fact values 1.5rem, sign name 2.2rem, smaller stamp (1.35rem name), oracle 1.1rem"
       }
     ]
   },
@@ -339,7 +389,7 @@
       "refersTo": "button-flame",
       "description": "The single primary action that lights the candles.",
       "html": "<button class=\"ds-btn ds-btn-flame\"><svg class=\"ds-btn-icon\" viewBox=\"0 0 20 24\" aria-hidden=\"true\"><path d=\"M10 1c3.6 4.4 7 8 7 13a7 7 0 0 1-14 0c0-2.7 1.3-4.6 3-6.3.2 2 1 3.3 2.4 3.9C8 8.3 8.6 4.6 10 1Z\"/></svg><span>Light the candles</span></button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 22px;border:0;border-radius:14px;font-family:\"Baloo 2\",ui-rounded,\"Arial Rounded MT Bold\",sans-serif;font-weight:800;font-size:1.1875rem;line-height:1.1;cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1),background-color 220ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px) scale(0.99)}.ds-btn:focus-visible{outline:3px solid #3a1a14;outline-offset:3px}.ds-btn-icon{width:20px;height:22px;fill:currentColor}.ds-btn-flame{color:#3a1a14;background:#ffb21e;box-shadow:0 8px 16px -8px rgba(107,13,60,0.7)}.ds-btn-flame:hover{background:#f09a00;box-shadow:0 12px 20px -10px rgba(107,13,60,0.75)}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 22px;border:0;border-radius:14px;font-family:\"Baloo 2\",ui-rounded,\"Arial Rounded MT Bold\",sans-serif;font-weight:800;font-size:1.1875rem;line-height:1.1;cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 220ms cubic-bezier(0.16,1,0.3,1),background-color 220ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px) scale(0.99)}.ds-btn:focus-visible{outline:3px solid #3a1a14;outline-offset:3px}.ds-btn-icon{width:20px;height:22px;fill:currentColor}.ds-btn-flame{color:#3a1a14;background:#ffb21e;box-shadow:0 8px 16px -8px rgba(58,26,20,0.6)}.ds-btn-flame:hover{background:#f09a00;box-shadow:0 12px 20px -10px rgba(58,26,20,0.7)}"
     },
     {
       "name": "Chocolate Button",
@@ -369,9 +419,9 @@
       "name": "Order Slip",
       "kind": "card",
       "refersTo": "order-slip",
-      "description": "Canary carbon-copy slip with a perforated top edge; the page's only container.",
+      "description": "Canary carbon-copy slip with a perforated top edge; the page's only container and a size container (container: slip / inline-size). On desktop it is the full-height right-column card lying across the lid flap.",
       "html": "<section class=\"ds-order\"><div class=\"ds-order-head\"><h2>Birthday order</h2><p><span class=\"ds-p\">Key</span> <span class=\"ds-h\">0314</span></p></div></section>",
-      "css": ".ds-order{width:min(100%,620px);padding:22px 30px 18px;color:#1f3fb4;background:#ffef94;box-shadow:0 2px 3px rgba(107,13,60,0.18),0 18px 30px -16px rgba(107,13,60,0.55);-webkit-mask:radial-gradient(circle 4.5px at 9px 0,transparent 97%,#000 100%) top left/18px 10px repeat-x,linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat;mask:radial-gradient(circle 4.5px at 9px 0,transparent 97%,#000 100%) top left/18px 10px repeat-x,linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat}.ds-order-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:2px solid #c8102e}.ds-order h2{margin:0;font-family:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:1.125rem;letter-spacing:0.12em;text-transform:uppercase;color:#c8102e}.ds-order p{margin:0}.ds-p{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8102e}.ds-h{font-family:\"Patrick Hand\",cursive;font-size:1.5rem;color:#1f3fb4}"
+      "css": ".ds-order{container:slip/inline-size;width:min(100%,620px);padding:22px 30px 18px;color:#1f3fb4;background:#ffef94;box-shadow:0 2px 3px rgba(2,32,30,0.3),0 18px 30px -16px rgba(2,32,30,0.75);-webkit-mask:radial-gradient(circle 4.5px at 9px 0,transparent 97%,#000 100%) top left/18px 10px repeat-x,linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat;mask:radial-gradient(circle 4.5px at 9px 0,transparent 97%,#000 100%) top left/18px 10px repeat-x,linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat}.ds-order-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:2px solid #c8102e}.ds-order h2{margin:0;font-family:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:1.125rem;letter-spacing:0.12em;text-transform:uppercase;color:#c8102e}.ds-order p{margin:0}.ds-p{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8102e}.ds-h{font-family:\"Patrick Hand\",cursive;font-size:1.5rem;color:#1f3fb4}"
     },
     {
       "name": "Form Grid",
@@ -385,9 +435,9 @@
       "name": "Rubber Stamp",
       "kind": "custom",
       "refersTo": "stamp",
-      "description": "Box-ink rubber stamp (Leckerli name over the printed host) heading the served order, so a screenshot carries its source.",
+      "description": "Rubber stamp in the box teal inked onto paper (Leckerli name over the printed host) heading the served order, so a screenshot carries its source.",
       "html": "<p class=\"ds-stamp\"><span class=\"ds-stamp-name\">Birthday-Pi</span><span class=\"ds-stamp-host\">example.github.io</span></p>",
-      "css": ".ds-stamp{width:fit-content;margin:0 auto 18px;padding:6px 16px 8px;display:grid;justify-items:center;border:2.5px solid #6b0d3c;border-radius:6px;outline:1px solid #6b0d3c;outline-offset:3px;color:#6b0d3c;transform:rotate(-3deg);mix-blend-mode:multiply;opacity:0.88}.ds-stamp-name{font-family:\"Leckerli One\",cursive;font-size:1.6rem;line-height:1.1}.ds-stamp-host{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.1em;text-transform:uppercase}"
+      "css": ".ds-stamp{width:fit-content;margin:0 auto 18px;padding:6px 16px 8px;display:grid;justify-items:center;border:2.5px solid #0e6b66;border-radius:6px;outline:1px solid #0e6b66;outline-offset:3px;color:#0e6b66;transform:rotate(-3deg);mix-blend-mode:multiply;opacity:0.88}.ds-stamp-name{font-family:\"Leckerli One\",cursive;font-size:1.6rem;line-height:1.1}.ds-stamp-host{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.1em;text-transform:uppercase}"
     },
     {
       "name": "Caption Patch",
@@ -395,14 +445,22 @@
       "refersTo": "caption-patch",
       "description": "Pie caption set on a patch of plain box floor (2px 8px padding, 10px corners) so the repeating box print never runs behind text. The patch has a fixed width equal to its measure, min(100%, 38ch) on phones and min(100%, 60ch) from 720px, so a short caption (the search counter) clears the same plain patch as the result caption; \"digit N\" is held together with a non-breaking space.",
       "html": "<div class=\"ds-floor\"><p class=\"ds-caption\">March 14 first lands at <strong>digit&nbsp;3,496</strong>. Sprinkles on the crust mark the 9 times it appears.</p></div>",
-      "css": ".ds-floor{padding:28px 16px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%236b0d3c' stroke-width='2.2' stroke-linecap='round' opacity='0.1'%3E%3Cpath d='M16 22l7 4M32 16l-2 8M22 36l8-2'/%3E%3Cpath stroke-width='1.8' d='M70 78h16M74 78v12M82 78v9c0 2 1 3 3 3'/%3E%3C/g%3E%3C/svg%3E\") 0 0/112px 112px,#f49ac1}.ds-caption{margin:0 auto;width:min(100%,38ch);max-width:38ch;padding:2px 8px;border-radius:10px;background:#f49ac1;color:#6b0d3c;text-align:center;font-family:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-weight:500;font-size:1.125rem;line-height:1.4;text-wrap:balance;font-variant-numeric:tabular-nums}.ds-caption strong{font-weight:700}@media (min-width:720px){.ds-caption{width:min(100%,60ch);max-width:60ch}}"
+      "css": ".ds-floor{padding:28px 16px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%23e2faf3' stroke-width='2.2' stroke-linecap='round' opacity='0.09'%3E%3Cpath d='M16 22l7 4M32 16l-2 8M22 36l8-2'/%3E%3Cpath stroke-width='1.8' d='M70 78h16M74 78v12M82 78v9c0 2 1 3 3 3'/%3E%3C/g%3E%3C/svg%3E\") 0 0/112px 112px,#0e6b66}.ds-caption{margin:0 auto;width:min(100%,38ch);max-width:38ch;padding:2px 8px;border-radius:10px;background:#0e6b66;color:#e2faf3;text-align:center;font-family:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-weight:500;font-size:1.125rem;line-height:1.4;text-wrap:balance;font-variant-numeric:tabular-nums}.ds-caption strong{font-weight:700}@media (min-width:720px){.ds-caption{width:min(100%,60ch);max-width:60ch}}"
+    },
+    {
+      "name": "Blank Carbon Form",
+      "kind": "custom",
+      "refersTo": "order-slip",
+      "description": "Desktop only (hidden below 960px): an unfilled copy of the order shown on the slip before the reveal. Empty ruled cells, dotted blank lines, empty tick boxes and a handwritten note; aria-hidden. Replaced by the served ticket on blow-out.",
+      "html": "<div class=\"ds-blank\"><p><span class=\"ds-p\">Order for</span> <span class=\"ds-b\"></span></p><dl class=\"ds-bgrid\"><div><dt>First found at digit</dt><dd></dd></div><div><dt>Times in 100,000 digits</dt><dd></dd></div><div><dt>Anchor digit</dt><dd></dd></div></dl><p class=\"ds-p\">Oracle reading</p><div class=\"ds-lines\"><span></span><span></span><span></span></div><p class=\"ds-note\">Pick a birthday and light the candles. Blow them out and the baker fills in this slip.</p></div>",
+      "css": ".ds-blank{padding:22px 30px 18px;background:#ffef94;color:#1f3fb4}.ds-blank p{margin:0 0 10px}.ds-p{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8102e}.ds-b{display:inline-block;min-width:6em;height:1.15em;border-bottom:1.5px dotted rgba(200,16,46,0.55)}.ds-bgrid{display:grid;grid-template-columns:1.25fr 1fr 0.9fr;margin:0 0 12px;border:2px solid #c8102e}.ds-bgrid div{padding:6px 10px 4px}.ds-bgrid div+div{border-left:2px solid #c8102e}.ds-bgrid dt{font-family:\"Barlow Condensed\",sans-serif;font-weight:700;font-size:0.875rem;line-height:1.15;letter-spacing:0.08em;text-transform:uppercase;color:#c8102e}.ds-bgrid dd{margin:0;min-height:1.8rem}.ds-lines{display:grid;margin-top:4px}.ds-lines span{height:1.85rem;border-bottom:1.5px dotted rgba(200,16,46,0.55)}.ds-note{margin:14px 0 0;font-family:\"Patrick Hand\",cursive;font-size:1.25rem;line-height:1.3;color:#1f3fb4}"
     }
   ],
   "narrative": {
     "northStar": "The Birthday Pie",
-    "overview": "Pi is a pie. The whole page is one open pink bakery box seen from above: a box lid printed in a single magenta ink, a chocolate pie with pi's digits piped in buttercream in a spiral from the centre 3, four striped wax number candles standing on the digits where the birthday lands, and a canary carbon-copy order slip tucked underneath where the result is written in by hand. Every surface is a physical thing from a bakery counter, and every colour belongs to one of those things.\n\nThe page runs on one centred axis. The box print is flat and one-colour, and it never runs behind text; the pie is the only fully modelled, shaded object; the slip is paper, printed in red and filled in with blue pen. Density stays low on the box and rises on the slip, where the facts live in ruled form cells.\n\nMotion is one orchestrated sequence with an exponential ease-out: digits pipe in, the match locks, candles drop and light, sprinkles land on the crust ruler, the flames are blown out in smoke, the ticket tears off the pad and the oracle is written on. Reduced motion jumps straight to the locked state.",
+    "overview": "Pi is a pie. The whole page is one open teal patisserie box seen from above: a box lid printed in a single pale mint ink, a chocolate pie with pi's digits piped in buttercream in a spiral from the centre 3, four striped wax number candles standing on the digits where the birthday lands, and a canary carbon-copy order slip tucked underneath where the result is written in by hand. Every surface is a physical thing from a bakery counter, and every colour belongs to one of those things.\n\nOn phones the page runs on one centred axis; from 960px the pie sits in the left column under the lid print and the order slip stands as a full-height card in the right column, with no page scroll. The box print is flat and one-colour, and it never runs behind text; the pie is the only fully modelled, shaded object; the slip is paper, printed in red and filled in with blue pen. Density stays low on the box and rises on the slip, where the facts live in ruled form cells.\n\nMotion is one orchestrated sequence with an exponential ease-out: digits pipe in, the match locks, candles drop and light, sprinkles land on the crust ruler, the flames are blown out in smoke, the ticket tears off the pad and the oracle is written on. Reduced motion jumps straight to the locked state.",
     "keyCharacteristics": [
-      "Three materials, three palettes: box (pink and magenta ink), pie (ganache, buttercream, gold crust, wax), slip (canary, red print, blue carbon).",
+      "Three materials, three palettes: box (patisserie teal and mint print), pie (ganache, buttercream, gold crust, wax), slip (canary, red print, blue carbon).",
       "Four faces with fixed jobs: lettered script, piped rounded numerals, condensed printed form type, baker's handwriting.",
       "Flame orange is rationed to the found digits, the candle flames and the one button that lights them.",
       "Edges are die-cut, perforated or ruled, never generically rounded cards."
@@ -415,7 +473,7 @@
       },
       {
         "name": "The Material Ink Rule",
-        "body": "Ink colour follows the surface it is printed on: magenta on the box, red print and blue handwriting on the slip, buttercream on the pie. Do not carry an ink across surfaces.",
+        "body": "Ink colour follows the surface it is printed on: pale mint print on the teal box, red print and blue handwriting on the slip, buttercream on the pie. The one ink that crosses onto paper is the rubber stamp, which is the box teal itself (stamp ink), never the mint print. Do not carry any other ink across surfaces.",
         "section": "colors"
       },
       {
@@ -430,7 +488,7 @@
       },
       {
         "name": "The Tinted Shadow Rule",
-        "body": "Shadows are tinted with the ink of the surface they fall on (box magenta, ganache brown), never neutral grey or black, and always soft and offset downward.",
+        "body": "Shadows are tinted to the surface they fall on: dark teal (box shade) on the box, ganache brown on the slip and under chocolate; never neutral grey or black, and always soft and offset downward.",
         "section": "elevation"
       }
     ],
@@ -438,15 +496,18 @@
       "Do keep flame orange (#ffb21e) for the matched digits, the flames and the one lighting button.",
       "Do set every filled-in value in Patrick Hand carbon blue and every printed label in Barlow Condensed uppercase slip red.",
       "Do use Baloo 2 800 for anything that is piped icing, wax or a pressable button.",
-      "Do tint shadows with the surface ink (rgba(107, 13, 60, ...) on the box, rgba(58, 26, 20, ...) under chocolate).",
+      "Do tint shadows to the surface they fall on (rgba(2, 32, 30, ...) on the box, rgba(58, 26, 20, ...) on the slip and under chocolate).",
       "Do draw edges from the material: scallops for the lid, perforations for the slip, 2px rules for form cells.",
       "Do keep the pie, caption and the top of the order form inside one phone viewport.",
+      "Do keep the desktop page to one screen: pie left, slip right, no page scroll; let the slip scroll inside itself only as a short-screen fallback.",
+      "Do size slip internals with the slip container query, not viewport width.",
       "Do keep the box print out from behind text: set copy on the box on a patch of plain box floor.",
       "Do honour reduced motion by jumping to the locked, lit state."
     ],
     "donts": [
       "Don't use night-sky horoscope gradients, glowing glyph circles or a centred reading card; the reading is an order slip.",
       "Don't introduce grey or black neutrals; text is box ink, ganache, slip red or carbon blue depending on surface.",
+      "Don't return to a pink or candy box ground; the earlier pink box with magenta ink was rejected by the user. The box is patisserie teal printed in mint.",
       "Don't use printed red uppercase labels off the slip or as decorative kickers above headlines; they only label a form field or form section.",
       "Don't put wax colours or sprinkles anywhere but on the pie.",
       "Don't round the slip or its cells; the only radii are buttons (14px) and the stamp (6px)."

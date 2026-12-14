@@ -79,6 +79,7 @@ setupMonthSelect();
 setupDaySelect(monthSelect.value);
 updateKeyPreview();
 buildPie();
+showBlankTicket();
 
 monthSelect.addEventListener("change", onDateChange);
 daySelect.addEventListener("change", onDateChange);
@@ -220,7 +221,7 @@ async function onSubmit(event) {
   const firstIndex = piDigits.indexOf(key);
   const echoes = findOccurrences(piDigits, key);
 
-  hideTicket();
+  showBlankTicket();
   clearCandles();
   clearHits();
   sprinklesGroup.replaceChildren();
@@ -583,16 +584,56 @@ function blowOut() {
 
 /* ---------- Ticket ---------- */
 
-function hideTicket() {
-  ticketNode.hidden = true;
+// On wide screens the slip sits beside the pie, so an unfilled carbon form
+// waits there; narrow screens hide it until there is something to read.
+function showBlankTicket() {
   ticketNode.classList.remove("is-in");
-  ticketNode.replaceChildren();
+  ticketNode.classList.add("is-blank");
+  ticketNode.innerHTML = ticketBlank();
+  ticketNode.hidden = false;
+}
+
+function ticketBlank() {
+  const box = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="16" height="16" rx="1"/></svg>';
+  const blank = '<span class="blank"></span>';
+  return `
+    <div aria-hidden="true">
+      <p class="stamp">
+        <span class="stamp-name">Birthday-Pi</span>
+        <span class="stamp-host">${escapeHtml(siteAddress())}</span>
+      </p>
+      <div class="ticket-head">
+        <p class="ticket-title"><span class="print">Order for</span>${blank}</p>
+      </div>
+      <dl class="form-grid facts">
+        <div class="cell"><dt>First found at digit</dt><dd></dd></div>
+        <div class="cell"><dt>Times in 100,000 digits</dt><dd></dd></div>
+        <div class="cell"><dt>Anchor digit</dt><dd></dd></div>
+      </dl>
+      <div class="neigh">
+        <p class="print">Where it sits in <span class="pi">π</span></p>
+        <div class="blank-lines"><span></span></div>
+      </div>
+      <div class="sign">
+        <p class="sign-line"><span class="print">Pi Sign</span>${blank}</p>
+        <ul class="traits">${`<li>${box}${blank}</li>`.repeat(4)}</ul>
+        <dl class="form-grid pair">
+          <div class="cell"><dt>Sacred number</dt><dd></dd></div>
+          <div class="cell"><dt>Pairs well with</dt><dd></dd></div>
+        </dl>
+        <div class="oracle">
+          <p class="print">Oracle reading</p>
+          <div class="blank-lines"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="blank-note">Pick a birthday and light the candles. Blow them out and the baker fills in this slip.</p>`;
 }
 
 function renderTicket(data) {
   ticketNode.innerHTML = data.firstIndex === -1 ? ticketNotFound(data) : ticketFound(data);
   ticketNode.hidden = false;
-  ticketNode.classList.remove("is-in");
+  ticketNode.classList.remove("is-in", "is-blank");
   void ticketNode.offsetWidth;
   ticketNode.classList.add("is-in");
 
@@ -665,7 +706,9 @@ function signBlock(sign, digit) {
   const tick =
     '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="16" height="16" rx="1"/><path d="M4.5 10.5l4 4.5 9-13"/></svg>';
   const traits = sign.traits.map((trait) => `<li>${tick}${escapeHtml(trait)}</li>`).join("");
-  const compatible = sign.compatible.map((item) => escapeHtml(item)).join("<br />");
+  const compatible = sign.compatible
+    .map((item) => `<span class="pair-item">${escapeHtml(item)}</span>`)
+    .join("");
 
   return `
     <section class="sign" aria-labelledby="sign-name">
@@ -688,7 +731,7 @@ function signBlock(sign, digit) {
 
 function ticketFoot() {
   return `
-    <p class="fine">The position and count are real, computed from the first 100,000 digits of π. The sign and oracle are just for fun.</p>
+    <p class="fine">The position and count are real π. The sign and oracle are just for fun.</p>
     <div class="ticket-actions">
       <button type="button" class="btn btn-choc" data-action="again">Bake another</button>
       <button type="button" class="btn btn-line" data-action="share">Share my sign</button>
